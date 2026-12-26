@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Sabinopo</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="An illustrated one-screen apology card. A sad cloud rains on a wilted flower beside a short apology with Yes and No buttons. The No button runs away from the pointer; Yes brings out the sun and makes the hill bloom. A cute interactive sorry page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#34508f;color:#fff;font:600 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button{font-family:Grandstander,Nunito,system-ui,sans-serif}
+main{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;display:grid;
+  grid-template:"cloud text" auto "flower text" 1fr / minmax(0,1fr) minmax(0,1.05fr);
+  column-gap:4vw;padding:5vh max(6vw,20px) 0;transition:color 1.2s;
+  background:linear-gradient(#2c4684,#5f84c6 78%)}
+.dawn{position:absolute;inset:0;z-index:-4;opacity:0;transition:opacity 1.6s;background:linear-gradient(#7fd0f5,#ffe9b8 62%,#ffc9c4)}
+
+/* cloud */
+.cloud{grid-area:cloud;position:relative;width:min(100%,400px);justify-self:center;z-index:-1}
+.cloud svg{display:block;width:100%;overflow:visible;position:relative;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(10px)}}
+.sun{transform:translate(225px,150px) scale(0);transition:transform 1.4s .4s cubic-bezier(.3,1.4,.5,1)}
+.rays{animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.puff{fill:#dfe7f8;transition:fill 1.2s}
+.shade{fill:#b5c4e6;transition:fill 1.2s}
+.happy,.sad{transition:opacity .5s}
+.happy{opacity:0}
+.tear{animation:tear 3s ease-in infinite}
+@keyframes tear{0%,30%{transform:none;opacity:0}40%{opacity:1}80%{transform:translateY(38px);opacity:1}100%{transform:translateY(46px);opacity:0}}
+.rain{position:absolute;top:72%;left:10%;width:80%;height:100vh;transition:opacity 1s}
+.rain i{position:absolute;top:0;width:3px;height:20px;border-radius:3px;background:#bcd4ff;opacity:0;animation:fall 1.5s linear infinite}
+@keyframes fall{8%{opacity:.5}75%{opacity:.4}100%{transform:translateY(68vh);opacity:0}}
+
+/* words */
+.text{grid-area:text;align-self:center;padding-bottom:22vh;max-width:540px}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.05;margin:0 0 .45em;font-weight:700;text-wrap:balance}
+p{margin:0 0 .8em;text-wrap:pretty}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:1.1em 0 .7em;font-weight:600}
+.btns{display:flex;gap:32px;align-items:center}
+button{font-size:21px;font-weight:700;line-height:1;min-height:56px;padding:6px 38px 2px;border:0;border-radius:30px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#yes{background:#ffd34e;color:#3b2a55;box-shadow:0 6px 0 #d99a26;transition:transform .2s,box-shadow .2s}
+#yes:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 9px 0 #d99a26}
+#yes:active{transform:translateY(4px);box-shadow:0 2px 0 #d99a26}
+.slot{position:relative;z-index:5;display:block}
+#no{position:relative;background:#fff;color:#34508f;will-change:transform}
+#no i{position:absolute;top:96%;width:5px;height:19px;border-radius:0 0 4px 4px;background:#fff;transform-origin:50% 0;opacity:0}
+#no i::after{content:"";position:absolute;bottom:-3px;left:0;width:13px;height:7px;border-radius:5px;background:#ff7d86}
+#no i:first-of-type{left:36%}#no i:last-of-type{left:58%}
+#no.legs i{opacity:1}
+#no.run i{animation:leg .2s ease-in-out infinite alternate}
+#no.run i:last-of-type{animation-direction:alternate-reverse}
+@keyframes leg{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
+#hint{min-height:1.6em;margin:18px 0 0;font-size:16px}
+.soft{font:800 16px/1.3 Nunito,system-ui,sans-serif;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0}
+[hidden]{display:none!important}
+#time[hidden]{display:block!important;visibility:hidden}
+
+/* flower and hill */
+.flower{grid-area:flower;justify-self:center;align-self:end;width:min(62%,270px);margin-bottom:5vh;z-index:0;pointer-events:none;overflow:visible}
+.j{transform:rotate(23deg);transition:transform 1.5s cubic-bezier(.4,1.5,.5,1)}
+.petal{fill:#d98a9d;transition:fill 1.2s,transform 1.2s;transform:scale(.8)}
+.face{transform:rotate(-112deg);transition:transform 1.5s}
+main.hope .face{transform:rotate(-60deg)}main.wait .face{transform:rotate(-40deg)}main.yes .face{transform:none}
+main.hope .j{transform:rotate(12deg)}
+.hill{position:absolute;left:0;bottom:0;width:100%;height:25vh;z-index:-2}
+.hill path{transition:fill 1.4s}
+.h1{fill:#3f7b80}.h2{fill:#2f6468}
+.bloom{position:absolute;z-index:-1;transform-origin:50% 100%;transform:scale(0);transition:transform .8s cubic-bezier(.3,1.6,.5,1)}
+.bloom svg{display:block;width:100%}
+.fall{position:absolute;top:-30px;width:14px;height:18px;border-radius:80% 10% 80% 20%;z-index:-1;pointer-events:none;animation:petal linear infinite both}
+@keyframes petal{to{transform:translate(12vw,112vh) rotate(620deg)}}
+
+/* she needs time: only a light drizzle */
+main.wait .rain i:nth-child(n+6){visibility:hidden}
+main.wait .j{transform:rotate(9deg)}
+main.wait .tear{display:none}
+
+/* yes */
+main.yes{color:#3b2a55}
+.yes .dawn{opacity:1}
+.yes .rain,.yes .sad{opacity:0}
+.yes .happy{opacity:1}
+.yes .sun{transform:translate(262px,46px) scale(1)}
+.yes .puff{fill:#fff}.yes .shade{fill:#ffdfe0}
+.yes .j{transform:rotate(1deg)}
+.yes .petal{fill:#ff6f8b;transform:none}
+.yes .h1{fill:#8fd06a}.yes .h2{fill:#5fb457}
+.yes .bloom{transform:scale(1)}
+.yes button:focus-visible{outline-color:#3b2a55}
+
+@media(max-width:720px){
+  main{grid-template:"cloud" auto "text" auto "flower" 1fr / minmax(0,1fr);padding-top:3vh}
+  .cloud{width:min(56vw,25vh,240px)}
+  .text{padding:14px 0 0;text-align:center;justify-self:center}
+  .btns{justify-content:center}
+  .flower{width:auto;height:clamp(120px,22vh,200px);margin-bottom:3vh}
+  .hill{height:17vh}
+  .yes .bloom{transform:scale(.72)}
+  p{margin-bottom:.6em}
+  h2{margin:.8em 0 .7em}
+  #hint{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.fall{display:none}.rain i{opacity:.4;top:var(--y)}}
+</style>
+</head>
+<body>
+<main id="m">
+  <div class="dawn"></div>
+
+  <div class="cloud">
+    <div class="rain" id="rain"></div>
+    <svg viewBox="0 0 320 200" role="img" aria-label="A small guilty cloud">
+      <defs><clipPath id="c"><circle cx="86" cy="122" r="58"/><circle cx="158" cy="86" r="76"/><circle cx="236" cy="116" r="62"/><rect x="28" y="118" width="270" height="62" rx="31"/></clipPath></defs>
+      <g class="sun"><g class="rays" id="rays"></g><circle r="54" fill="#ffd34e"/><circle r="42" cx="-5" cy="-5" fill="#ffe07d"/></g>
+      <g clip-path="url(#c)"><rect class="shade" width="320" height="200"/><path class="puff" d="M0 0H320V128Q290 164 236 156Q196 178 150 160Q92 176 28 146L0 130Z"/></g>
+      <ellipse cx="104" cy="126" rx="13" ry="8" fill="#ff9eac" opacity=".75"/><ellipse cx="212" cy="126" rx="13" ry="8" fill="#ff9eac" opacity=".75"/>
+      <g fill="none" stroke="#3b2a55" stroke-width="5" stroke-linecap="round">
+        <g class="sad"><path d="M112 90l18-9M204 90l-18-9M147 135q11-11 22 0"/><g fill="#3b2a55" stroke="none"><ellipse cx="127" cy="106" rx="7" ry="9"/><ellipse cx="189" cy="106" rx="7" ry="9"/><g fill="#fff"><circle cx="130" cy="102" r="3"/><circle cx="192" cy="102" r="3"/></g></g>
+          <path class="tear" d="M193 120q-8 11 0 14q8-3 0-14z" fill="#6fb2ff" stroke="none"/></g>
+        <g class="happy"><path d="M117 108q10-13 20 0M179 108q10-13 20 0"/><path d="M143 122q15 24 30 0z" fill="#ff6f8b"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <section class="text" aria-live="polite">
+    <div id="ask">
+      <h1>Sabinopo, I’m&nbsp;sorry.</h1>
+      <p>I made you sad, and I hate that I was the reason for it. You didn’t deserve that.</p>
+      <p>I’m not here to make excuses. You matter to me, and I want to do better.</p>
+      <h2>Will you accept my apology?</h2>
+      <div class="btns">
+        <button id="yes">Yes</button>
+        <span class="slot" id="slot"><button id="no">No<i></i><i></i></button></span>
+      </div>
+      <p id="hint"></p>
+      <button class="soft" id="time" hidden>Honestly, I need a little time</button>
+    </div>
+    <div id="thanks" hidden>
+      <h1 tabindex="-1">Thank you, Sabinopo.</h1>
+      <p>Look, you made the sun come out.</p>
+      <p>I won’t take this for granted. I hope your day gets a lot brighter from here.</p>
+      <p>P.S. Send me a screenshot of this sky, so I know I can stop worrying.</p>
+    </div>
+    <div id="later" hidden>
+      <h1 tabindex="-1">Take all the time you need.</h1>
+      <p>That’s completely fair. You don’t owe me an answer today, and I’m still sorry either way.</p>
+      <p>This little cloud will wait right here.</p>
+      <button class="soft" id="back">Go back to the question</button>
+    </div>
+  </section>
+
+  <svg class="flower" id="flower" viewBox="0 0 200 270" role="img" aria-label="A flower"></svg>
+  <svg class="hill" viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 120Q240 0 520 80T1000 50V250H0Z"/><path class="h2" d="M0 170Q260 70 560 150T1000 130V250H0Z"/></svg>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id), m = $('m'), no = $('no'), yes = $('yes'), slot = $('slot');
+const R = (a, b) => a + Math.random() * (b - a);
+
+/* scenery */
+$('rain').innerHTML = Array.from({length: 26}, (_, i) =>
+  `<i style="left:${(i * 37 % 100)}%;animation-delay:${-R(0, 1.5).toFixed(2)}s;--y:${i * 23 % 60}%"></i>`).join('');
+$('rays').innerHTML = Array.from({length: 12}, (_, i) =>
+  `<rect x="-5" y="-84" width="10" height="20" rx="5" fill="#ffd34e" transform="rotate(${i * 30})"/>`).join('');
+const petals = (n, cls, fill) => Array.from({length: n}, (_, i) =>
+  `<g transform="rotate(${i * 360 / n})"><ellipse class="${cls}" ${fill ? `fill="${fill}"` : ''} cy="-34" rx="14" ry="24"/></g>`).join('');
+
+/* the stem is a chain of short joints, so it can droop and stand up again */
+let stem = petals(10, 'petal') + `<circle r="23" fill="#ffd34e"/><g class="face" fill="none" stroke="#3b2a55" stroke-width="3" stroke-linecap="round"><g class="sad"><path d="M-12-3q4 5 8 0M4-3q4 5 8 0M-4 10q4-4 8 0"/></g><g class="happy"><path d="M-12-2q4-6 8 0M4-2q4-6 8 0M-6 6q6 8 12 0"/></g></g>`;
+for (let i = 0; i < 6; i++) stem = `<path d="M0 0V-26" stroke="#4fa35a" stroke-width="9" stroke-linecap="round"/><g transform="translate(0,-26)"><g class="j">${stem}</g></g>`;
+$('flower').innerHTML = `<g transform="translate(88,266)"><path d="M0-14Q-46-22-58-58Q-12-56 0-14Z" fill="#4fa35a"/><path d="M0-8Q40-12 56-40Q14-44 0-8Z" fill="#3d8b4c"/>${stem}</g>`;
+
+/* hill flowers that wait for a yes */
+const cols = ['#ff6f8b', '#ffffff', '#b58cff', '#ff9a56', '#ffd34e'];
+for (let i = 0; i < 18; i++) {
+  const d = document.createElement('div'), c = cols[i % 5];
+  d.className = 'bloom';
+  d.style.cssText = `left:${(i * 5.6 + R(-1, 1)).toFixed(1)}%;bottom:${(i * 7 % 11) - 1}vh;width:${30 + i * 13 % 26}px;transition-delay:${(.5 + i * .09).toFixed(2)}s`;
+  d.innerHTML = `<svg viewBox="-60 -60 120 200"><path d="M0 0V140" stroke="#3d8b4c" stroke-width="9"/><path d="M0 110Q36 100 44 68Q8 72 0 110Z" fill="#3d8b4c"/>${petals(8, '', c)}<circle r="19" fill="${c === '#ffd34e' ? '#ff9a56' : '#ffd34e'}"/></svg>`;
+  m.append(d);
+}
+
+/* the button that runs away */
+const lines = ['Oops, it slipped away.', 'That button is a bit shy.', 'It has legs now. I can’t explain it.', 'It’s just going for a little walk.', 'The other button is very calm, by the way.', 'Still walking…'];
+let runs = 0, last = 0;
+
+/* a soft spring carries the button: it eases off, strolls away and settles.
+   PACE is its normal speed, SPRINT its speed while the pointer is on its heels */
+const PACE = 4.2, SPRINT = 7.5, calm = matchMedia('(prefers-reduced-motion:reduce)');
+const pos = {x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0};
+let frame = 0, then = 0, pace = PACE;
+const mouse = {x: -999, y: -999};
+const gap = (r, x, y) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
+function glide(now) {
+  const dt = Math.min((now - then) / 1000, .033); then = now;
+  const near = Math.max(0, 1 - gap(no.getBoundingClientRect(), mouse.x, mouse.y) / 90);
+  pace += (PACE + (SPRINT - PACE) * near - pace) * Math.min(1, dt * 14);
+  for (const [a, v, g] of [['x', 'vx', 'tx'], ['y', 'vy', 'ty']]) {
+    pos[v] += (pace * pace * (pos[g] - pos[a]) - 2 * pace * pos[v]) * dt;
+    pos[a] += pos[v] * dt;
+  }
+  no.style.transform = `translate(${pos.x}px,${pos.y}px)`;
+  no.classList.toggle('run', Math.hypot(pos.vx, pos.vy) > 25 || now - last < 200);
+  const still = Math.hypot(pos.tx - pos.x, pos.ty - pos.y) < .4 && Math.hypot(pos.vx, pos.vy) < 2;
+  frame = still ? 0 : requestAnimationFrame(glide);
+}
+const hit = (a, b, p) => a.x < b.right + p && a.x + a.w > b.left - p && a.y < b.bottom + p && a.y + a.h > b.top - p;
+function flee(px, py) {
+  if (performance.now() - last < 320) return;
+  const s = slot.getBoundingClientRect(), w = no.offsetWidth, h = no.offsetHeight, now = no.getBoundingClientRect();
+  mouse.x = px; mouse.y = py;
+  /* already on its way somewhere safe: keep going instead of turning around */
+  if (frame && performance.now() - last < 1200 && Math.hypot(s.left + pos.tx + w / 2 - px, s.top + pos.ty + h / 2 - py) > 190) return;
+  last = performance.now();
+  const W = document.documentElement.clientWidth, H = innerHeight, y = yes.getBoundingClientRect();
+  const words = [...document.querySelectorAll('#ask h1,#ask p,#ask h2,#time')].map(e => e.getBoundingClientRect()).filter(r => r.height);
+  let best, top = -1e9;
+  for (let i = 0; i < 90; i++) {
+    const c = {x: R(14, W - w - 14), y: R(14, H - h - 34), w, h};
+    const far = Math.hypot(c.x + w / 2 - px, c.y + h / 2 - py);
+    let score = Math.min(far, 620) + R(0, 160) - Math.hypot(c.x - now.left, c.y - now.top) * .15;
+    if (far < 150) score -= 3000;
+    /* leave on the side away from the pointer, and don't stroll across Yes */
+    const mx = c.x - now.left, my = c.y - now.top, ax = now.left + w / 2 - px, ay = now.top + h / 2 - py;
+    score += 260 * (mx * ax + my * ay) / ((Math.hypot(mx, my) * Math.hypot(ax, ay)) || 1);
+    for (let k = 1; k < 8; k++) if (hit({x: now.left + mx * k / 8, y: now.top + my * k / 8, w, h}, y, 4)) { score -= 2000; break; }
+    if (hit(c, y, 24)) score -= 5000;
+    if (words.some(r => hit(c, r, 6))) score -= 900;
+    if (score > top) { top = score; best = c; }
+  }
+  pos.tx = best.x - s.left; pos.ty = best.y - s.top;
+  no.classList.add('legs');
+  /* a small push so it is already moving when the pointer arrives */
+  const gx = pos.tx - pos.x, gy = pos.ty - pos.y, g = Math.hypot(gx, gy) || 1;
+  pos.vx = pos.vx * .4 + gx / g * 380; pos.vy = pos.vy * .4 + gy / g * 380;
+  if (calm.matches) { pos.x = pos.tx; pos.y = pos.ty; no.style.transform = `translate(${pos.x}px,${pos.y}px)`; }
+  else if (!frame) { then = performance.now(); frame = requestAnimationFrame(glide); }
+  $('hint').textContent = lines[Math.min(runs++, lines.length - 1)];
+  if (runs > 5) $('time').hidden = false;
+}
+addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || $('ask').hidden) return;
+  mouse.x = e.clientX; mouse.y = e.clientY;
+  if (gap(no.getBoundingClientRect(), mouse.x, mouse.y) < 75) flee(e.clientX, e.clientY);
+});
+no.addEventListener('pointerdown', e => { e.preventDefault(); flee(e.clientX, e.clientY); });
+no.addEventListener('click', () => { const r = no.getBoundingClientRect(); flee(r.left + r.width / 2, r.top + r.height / 2); });
+const home = () => { cancelAnimationFrame(frame); frame = 0; for (const k in pos) pos[k] = 0; no.style.transform = ''; no.classList.remove('legs', 'run'); };
+let vw = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== vw) { vw = innerWidth; home(); } });
+
+/* answers */
+function show(id, cls) {
+  for (const k of ['ask', 'thanks', 'later']) $(k).hidden = k !== id;
+  m.className = cls;
+  home();
+  scrollTo(0, 0);
+  if (id !== 'ask') $(id).querySelector('h1').focus({preventScroll: true});
+}
+yes.addEventListener('pointerenter', () => m.classList.add('hope'));
+yes.addEventListener('pointerleave', () => m.classList.remove('hope'));
+yes.addEventListener('click', () => {
+  show('thanks', 'yes');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('i');
+    p.className = 'fall';
+    p.style.cssText = `left:${R(-10, 98)}%;background:${cols[i % 3]};animation-duration:${R(6, 11)}s;animation-delay:${R(.4, 7)}s`;
+    m.append(p);
+  }
+});
+$('time').addEventListener('click', () => show('later', 'wait'));
+$('back').addEventListener('click', () => { runs = 0; $('hint').textContent = ''; $('time').hidden = true; show('ask', ''); });
+}
+</script>
+<style>h1:focus{outline:none}</style>
+</body>
+</html>
